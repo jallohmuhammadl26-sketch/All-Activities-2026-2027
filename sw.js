@@ -1,4 +1,4 @@
-const C='cgc-cond-v2',F=['./','index.html','logo.png','icon-192.png','manifest.webmanifest'];
+const C='cgc-cond-v3',F=['./','index.html','logo.png','icon-192.png','manifest.webmanifest'];
 const R={1:['Time to pray','Begin this week on your knees. Pray for the church, the pastors, your family and our nation. Philippians 4:6'],3:['Open your Bible','Make time today to read the Bible and stay faithful to God. Psalm 119:105'],5:['Go and tell','Friday is a good day to go evangelising. Share the good news with one person today. Mark 16:15'],6:['Prepare for the house of God','Pray for tomorrow\'s service. Love one another and plan to arrive on time. Hebrews 10:25'],0:['Come early, worship together','Be faithful to God today. Come on time, love one another and welcome every visitor. Psalm 100:4']};
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!=='cgc-n').map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
